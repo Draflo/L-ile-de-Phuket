@@ -65,9 +65,25 @@
 - Nouilles au Canard — 10 €
 - Nouilles au Bœuf — 10 €
 
-## Menus / Formules
-- **Menu Île — 27 €** : entrée, plat, accompagnement et dessert.
-- **Menu Midi — 18 €** (midi uniquement) : entrée, plat, accompagnement et dessert/boisson chaude.
-- **Menu Enfants — 11 €** : entrée (3 nems), plat (brochettes ou poulet), accompagnement, dessert et boisson.
+## Menus / Formules (détail — choix à chaque étape + suppléments)
+
+### Menu Île — 27 €
+- **Entrée** (1 au choix) : Assiette dégustation · Salade de bœuf & nems · Rouleaux de printemps (3 pièces) · Brochettes Yakitori (5 pièces) · Nems (4 pièces)
+- **Plat** (1 au choix) : Bœuf Lok-Lak · Duo de poulet & porc au caramel · Trio de seiches, filet de loup & crevettes à la plancha · Canard grillé sel/poivre · Fruits de mer 4 délices sauce thaï
+- **Accompagnement** (1 au choix) : Riz nature · Riz cantonnais (+2 €) · Nouilles sautées aux légumes (+3 €)
+- **Dessert** (1 au choix) : Glaces 3 parfums · Banane au caramel, glace vanille · Sorbet citron vert au saké · Café liégeois au saké · Ananas au caramel, glace vanille
+
+### Menu Midi — 18 € (le midi uniquement)
+- **Entrée** (1 au choix) : Nems (3 pièces) · Assiette composée · Salade de nems · Rouleaux de printemps (2 pièces)
+- **Plat** (1 au choix) : Bœuf Lok-Lak · Porc au caramel · Poulet thaï ou curry · Filet de loup à la plancha · Fruits de mer 3 délices sauce thaï · Nouilles sautées au poulet
+- **Accompagnement** (1 au choix) : Riz nature · Riz cantonnais (+2 €)
+- **Dessert ou boisson chaude** (1 au choix) : Litchis au sirop · Glaces 2 parfums · Ananas au caramel · Banane au caramel · Café liégeois au saké · Thé au jasmin · Café
+
+### Menu Enfants — 11 €
+- **Entrée** : 3 nems
+- **Plat** (1 au choix) : Brochettes Yakitori (3 pièces) · Poulet croustillant
+- **Accompagnement** (1 au choix) : Riz nature · Riz cantonnais
+- **Dessert** (1 au choix) : Litchis au sirop · Glaces 2 parfums
+- **Boisson** (1 au choix) : Ice-tea · Coca-cola · Sirop
 
 **Réservations : 05 62 87 57 62**

@@ -135,10 +135,18 @@ nav{
    ========================================================= */
 .menu-list{max-width:720px; margin:0 auto;}
 .menu-group.hidden{display:none;}
+/* Titre de catégorie : sans-serif majuscule + filet, pour trancher nettement
+   avec les noms de plats (qui sont en serif) */
 .menu-cat{
-  font-family:'Cormorant Garamond', serif; font-style:italic; font-weight:500;
-  font-size:27px; color:var(--ocean-deep);
-  margin:52px 0 6px;
+  font-family:'Jost', sans-serif;
+  font-weight:500;
+  font-size:13px;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--coral);
+  margin:56px 0 20px;
+  padding-bottom:14px;
+  border-bottom:2px solid rgba(232,120,90,0.35);
 }
 .menu-group:first-child .menu-cat{margin-top:0;}
 .menu-row{
@@ -164,7 +172,74 @@ nav{
 }
 
 /* =========================================================
-   GALLERY — carousel (scroll-snap + autoplay, JS dans main.js)
+   NOS MENUS — cartes de formules (choix + suppléments)
+   ========================================================= */
+.menus-block{max-width:1080px; margin:96px auto 0;}
+.menus-head{text-align:center; margin-bottom:44px;}
+.menus-head .kicker{
+  font-size:12.5px; letter-spacing:0.18em; text-transform:uppercase; color:var(--ocean);
+  margin-bottom:12px; display:block;
+}
+.menus-head h3{
+  font-family:'Cormorant Garamond', serif; font-style:italic; font-weight:500;
+  font-size:clamp(28px,4vw,40px); margin-bottom:12px;
+}
+.menus-head p{font-size:15px; color:#5b665f; max-width:520px; margin:0 auto;}
+
+.menu-cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+  gap:24px;
+  align-items:start;
+}
+.menu-card{
+  background:var(--sand-deep);
+  border:1px solid rgba(35,48,43,0.12);
+  border-radius:10px;
+  padding:30px 28px;
+}
+.menu-card-head{
+  display:flex; align-items:baseline; justify-content:space-between; gap:14px;
+  padding-bottom:16px; margin-bottom:8px;
+  border-bottom:2px solid rgba(31,111,120,0.25);
+}
+.menu-card-head h4{
+  font-family:'Cormorant Garamond', serif; font-weight:500; font-size:26px;
+}
+.menu-card-price{
+  font-family:'Cormorant Garamond', serif; font-style:italic; font-size:24px; color:var(--coral);
+  white-space:nowrap;
+}
+.menu-card-tag{
+  display:inline-block; margin-bottom:6px;
+  font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
+  color:var(--ocean-deep);
+  background:rgba(31,111,120,0.12);
+  padding:4px 12px; border-radius:100px;
+}
+.menu-step{margin-top:18px;}
+.step-label{
+  display:block;
+  font-size:12px; letter-spacing:0.14em; text-transform:uppercase; font-weight:500;
+  color:var(--ocean);
+  margin-bottom:8px;
+}
+.step-label em{
+  font-style:normal; text-transform:none; letter-spacing:0.02em;
+  color:#8a938c; font-size:11.5px;
+}
+.menu-step ul{list-style:none;}
+.menu-step li{
+  font-size:15px; color:var(--ink);
+  padding:4px 0;
+  display:flex; justify-content:space-between; align-items:baseline; gap:12px;
+}
+.supp{
+  font-size:13px; font-style:italic; color:var(--coral); white-space:nowrap;
+}
+
+/* =========================================================
+   GALLERY — carousel (transform + clones, animé en JS ; voir main.js)
    ========================================================= */
 .carousel{position:relative; max-width:1100px; margin:0 auto;}
 .carousel-viewport{overflow:hidden; padding:18px 0;}
@@ -179,8 +254,7 @@ nav{
   box-shadow:0 10px 26px rgba(21,78,85,0.16);
   cursor:pointer;                       /* cliquer un bout d'image = y aller */
 }
-.slide img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s ease;}
-.slide:hover img{transform:scale(1.06);} /* léger agrandissement au survol */
+.slide img{width:100%; height:100%; object-fit:cover; display:block;}
 /* Dégradé bas pour la lisibilité de la légende */
 .slide::after{
   content:""; position:absolute; inset:0; z-index:1; pointer-events:none;

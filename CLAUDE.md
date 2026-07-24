@@ -61,10 +61,15 @@ destiné à être **déployé sur Cloudflare Pages**.
   à remplacer par les vraies photos du restaurant (voir `assets/img/README.md`).
 - **Galerie = carousel** (transform + clones pour boucle infinie, vanille, `main.js`) :
   7 slides `<figure class="slide">`, autoplay (4,5 s) avec pause au survol/focus,
-  flèches, points générés en JS, clic sur les bouts d'image pour naviguer,
-  zoom au survol (CSS). Autoplay actif même en `prefers-reduced-motion` mais
-  sans animation de glissement (TRANSITION_MS = 0).
-  Pour ajouter une photo : déposer le fichier + dupliquer un bloc `.slide`.
+  flèches, points générés en JS, clic sur les bouts d'image pour naviguer.
+  **Animation en JavaScript (requestAnimationFrame, easeInOutCubic)** et non en
+  CSS : glissement fluide, non coupé par la règle globale `*{transition:none}`
+  de `prefers-reduced-motion`. Pas de zoom au survol (retiré à la demande).
+  Composant pensé réutilisable. Pour ajouter une photo : déposer le fichier +
+  dupliquer un bloc `.slide`.
+- **Menus = cartes dédiées** (`.menus-block` / `.menu-card`), sorties de la carte
+  à la carte car chaque menu a des choix par étape + suppléments (ex. Riz
+  cantonnais +2 €). Affichées sous la carte, non filtrées. Détail dans `CARTE.md`.
 
 ## Formulaire de contact — variables d'environnement (Cloudflare Pages)
 

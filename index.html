@@ -56,7 +56,6 @@
     <button class="filter-btn" data-filter="plat">Plats</button>
     <button class="filter-btn" data-filter="specialite">Spécialités</button>
     <button class="filter-btn" data-filter="accompagnement">Accompagnements</button>
-    <button class="filter-btn" data-filter="menu">Menus</button>
   </div>
   <div class="menu-list">
 
@@ -130,14 +129,161 @@
       <div class="menu-row"><span class="name">Nouilles au bœuf</span><span class="rule"></span><span class="price">10 €</span></div>
     </div>
 
-    <!-- MENUS / FORMULES -->
-    <div class="menu-group" data-category="menu">
-      <h3 class="menu-cat">Menus &amp; formules</h3>
-      <div class="menu-row"><span class="name">Menu Île</span><span class="rule"></span><span class="price">27 €</span><span class="desc">Entrée, plat, accompagnement et dessert.</span></div>
-      <div class="menu-row"><span class="name">Menu Midi</span><span class="rule"></span><span class="price">18 €</span><span class="desc">Le midi uniquement · entrée, plat, accompagnement, dessert ou boisson chaude.</span></div>
-      <div class="menu-row"><span class="name">Menu Enfants</span><span class="rule"></span><span class="price">11 €</span><span class="desc">Entrée (3 nems), plat, accompagnement, dessert et boisson.</span></div>
+  </div>
+
+  <!-- ============================================================
+       NOS MENUS / FORMULES
+       Sortis de la carte à la carte car chaque menu a des CHOIX à chaque
+       étape et des SUPPLÉMENTS (ex. Riz cantonnais +2 €). Présentés en
+       cartes dédiées. Source détaillée : CARTE.md.
+       ============================================================ -->
+  <div class="menus-block">
+    <div class="menus-head">
+      <span class="kicker">Formules</span>
+      <h3>Nos menus</h3>
+      <p>Un choix à chaque étape. Les suppléments éventuels sont indiqués sur chaque option.</p>
     </div>
 
+    <div class="menu-cards">
+
+      <!-- MENU ÎLE -->
+      <article class="menu-card">
+        <header class="menu-card-head">
+          <h4>Menu Île</h4>
+          <span class="menu-card-price">27 €</span>
+        </header>
+        <div class="menu-step">
+          <span class="step-label">Entrée <em>au choix</em></span>
+          <ul>
+            <li>Assiette dégustation</li>
+            <li>Salade de bœuf &amp; nems</li>
+            <li>Rouleaux de printemps (3 pièces)</li>
+            <li>Brochettes Yakitori (5 pièces)</li>
+            <li>Nems (4 pièces)</li>
+          </ul>
+        </div>
+        <div class="menu-step">
+          <span class="step-label">Plat <em>au choix</em></span>
+          <ul>
+            <li>Bœuf Lok-Lak</li>
+            <li>Duo de poulet &amp; porc au caramel</li>
+            <li>Trio de seiches, filet de loup &amp; crevettes à la plancha</li>
+            <li>Canard grillé sel &amp; poivre</li>
+            <li>Fruits de mer 4 délices, sauce thaï</li>
+          </ul>
+        </div>
+        <div class="menu-step">
+          <span class="step-label">Accompagnement <em>au choix</em></span>
+          <ul>
+            <li>Riz nature</li>
+            <li>Riz cantonnais <span class="supp">+2 €</span></li>
+            <li>Nouilles sautées aux légumes <span class="supp">+3 €</span></li>
+          </ul>
+        </div>
+        <div class="menu-step">
+          <span class="step-label">Dessert <em>au choix</em></span>
+          <ul>
+            <li>Glaces 3 parfums</li>
+            <li>Banane au caramel, glace vanille</li>
+            <li>Sorbet citron vert au saké</li>
+            <li>Café liégeois au saké</li>
+            <li>Ananas au caramel, glace vanille</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- MENU MIDI -->
+      <article class="menu-card">
+        <header class="menu-card-head">
+          <h4>Menu Midi</h4>
+          <span class="menu-card-price">18 €</span>
+        </header>
+        <span class="menu-card-tag">Le midi uniquement</span>
+        <div class="menu-step">
+          <span class="step-label">Entrée <em>au choix</em></span>
+          <ul>
+            <li>Nems (3 pièces)</li>
+            <li>Assiette composée</li>
+            <li>Salade de nems</li>
+            <li>Rouleaux de printemps (2 pièces)</li>
+          </ul>
+        </div>
+        <div class="menu-step">
+          <span class="step-label">Plat <em>au choix</em></span>
+          <ul>
+            <li>Bœuf Lok-Lak</li>
+            <li>Porc au caramel</li>
+            <li>Poulet thaï ou curry</li>
+            <li>Filet de loup à la plancha</li>
+            <li>Fruits de mer 3 délices, sauce thaï</li>
+            <li>Nouilles sautées au poulet</li>
+          </ul>
+        </div>
+        <div class="menu-step">
+          <span class="step-label">Accompagnement <em>au choix</em></span>
+          <ul>
+            <li>Riz nature</li>
+            <li>Riz cantonnais <span class="supp">+2 €</span></li>
+          </ul>
+        </div>
+        <div class="menu-step">
+          <span class="step-label">Dessert ou boisson chaude <em>au choix</em></span>
+          <ul>
+            <li>Litchis au sirop</li>
+            <li>Glaces 2 parfums</li>
+            <li>Ananas au caramel</li>
+            <li>Banane au caramel</li>
+            <li>Café liégeois au saké</li>
+            <li>Thé au jasmin</li>
+            <li>Café</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- MENU ENFANTS -->
+      <article class="menu-card">
+        <header class="menu-card-head">
+          <h4>Menu Enfants</h4>
+          <span class="menu-card-price">11 €</span>
+        </header>
+        <div class="menu-step">
+          <span class="step-label">Entrée</span>
+          <ul>
+            <li>3 nems</li>
+          </ul>
+        </div>
+        <div class="menu-step">
+          <span class="step-label">Plat <em>au choix</em></span>
+          <ul>
+            <li>Brochettes Yakitori (3 pièces)</li>
+            <li>Poulet croustillant</li>
+          </ul>
+        </div>
+        <div class="menu-step">
+          <span class="step-label">Accompagnement <em>au choix</em></span>
+          <ul>
+            <li>Riz nature</li>
+            <li>Riz cantonnais</li>
+          </ul>
+        </div>
+        <div class="menu-step">
+          <span class="step-label">Dessert <em>au choix</em></span>
+          <ul>
+            <li>Litchis au sirop</li>
+            <li>Glaces 2 parfums</li>
+          </ul>
+        </div>
+        <div class="menu-step">
+          <span class="step-label">Boisson <em>au choix</em></span>
+          <ul>
+            <li>Ice-tea</li>
+            <li>Coca-cola</li>
+            <li>Sirop</li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
   </div>
 </section>
 

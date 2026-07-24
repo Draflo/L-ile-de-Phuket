@@ -88,8 +88,10 @@ if (form) {
 }
 
 /* ---------- 3. Carousel de la galerie ----------
-   Boucle infinie via clones + déplacement en translateX.
-   Autoplay, flèches, points, clic sur les bouts d'image, zoom au survol (CSS). */
+   Boucle infinie (clones) + animation en JavaScript (requestAnimationFrame).
+   L'animation JS donne un glissement fluide ET reste indépendante des
+   transitions CSS (donc non coupée par `prefers-reduced-motion`).
+   Composant volontairement générique / réutilisable. */
 (function () {
   var carousel = document.getElementById('gallery-carousel');
   if (!carousel) return;
@@ -103,9 +105,8 @@ if (form) {
   var n = realSlides.length;
   if (n < 2) return;
 
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var AUTOPLAY_MS = 4500;
-  var TRANSITION_MS = reduceMotion ? 0 : 600;
+  var DURATION = 650;              // durée du glissement (ms)
 
   // Clones pour la boucle : la dernière image au début, la première à la fin.
   // Ainsi, sur la 1re image on aperçoit la dernière à gauche, et inversement.
@@ -117,8 +118,9 @@ if (form) {
 
   var slides = Array.prototype.slice.call(track.querySelectorAll('.slide')); // n + 2
   var pos = 1;            // index dans `slides` ; 1 = première vraie image
+  var currentX = 0;      // translateX courant (px)
+  var rafId = null;
   var animating = false;
-  var snapTimer = null;
 
   // Un point de navigation par vraie image
   var dots = realSlides.map(function (_, i) {
@@ -133,34 +135,49 @@ if (form) {
 
   function realIndex() { return (pos - 1 + n) % n; }
 
-  function place(animate) {
-    var s = slides[pos];
-    var x = viewport.clientWidth / 2 - (s.offsetLeft + s.offsetWidth / 2);
-    track.style.transition = animate ? ('transform ' + TRANSITION_MS + 'ms ease') : 'none';
-    track.style.transform = 'translateX(' + x + 'px)';
-    updateDots();
+  function targetX(p) {
+    var s = slides[p];
+    return viewport.clientWidth / 2 - (s.offsetLeft + s.offsetWidth / 2);
   }
+
+  function setX(x) { currentX = x; track.style.transform = 'translateX(' + x + 'px)'; }
 
   function updateDots() {
     var ri = realIndex();
     dots.forEach(function (d, i) { d.setAttribute('aria-selected', i === ri ? 'true' : 'false'); });
   }
 
-  // Après le déplacement : si on est sur un clone, on « saute » sur la vraie
-  // image équivalente sans animation → boucle invisible.
-  function normalize() {
-    animating = false;
-    if (pos === slides.length - 1) { pos = 1; place(false); }       // clone de la 1re
-    else if (pos === 0) { pos = n; place(false); }                  // clone de la dernière
+  // Courbe d'accélération douce (easeInOutCubic)
+  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+  // Anime translateX de la position courante vers x, image par image
+  function animateTo(x, done) {
+    if (rafId) cancelAnimationFrame(rafId);
+    var startX = currentX;
+    var dist = x - startX;
+    if (Math.abs(dist) < 0.5) { setX(x); if (done) done(); return; }
+    var startT = null;
+    function frame(ts) {
+      if (startT === null) startT = ts;
+      var p = Math.min(1, (ts - startT) / DURATION);
+      setX(startX + dist * ease(p));
+      if (p < 1) { rafId = requestAnimationFrame(frame); }
+      else { rafId = null; if (done) done(); }
+    }
+    rafId = requestAnimationFrame(frame);
   }
 
   function goTo(targetPos, userAction) {
     if (animating) return;
     pos = targetPos;
     animating = true;
-    place(true);
-    window.clearTimeout(snapTimer);
-    snapTimer = window.setTimeout(normalize, TRANSITION_MS + 60);
+    updateDots();
+    animateTo(targetX(pos), function () {
+      animating = false;
+      // Sur un clone : saut instantané vers la vraie image → boucle invisible
+      if (pos === slides.length - 1) { pos = 1; setX(targetX(pos)); updateDots(); }
+      else if (pos === 0) { pos = n; setX(targetX(pos)); updateDots(); }
+    });
     if (userAction) restart();
   }
 
@@ -191,15 +208,12 @@ if (form) {
   ['mouseleave', 'focusout'].forEach(function (ev) { carousel.addEventListener(ev, start); });
   document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
 
-  // Repositionne (sans animation) au redimensionnement
+  // Recale la position (sans animation) au démarrage et au redimensionnement
+  function reset() { if (rafId) cancelAnimationFrame(rafId); rafId = null; animating = false; setX(targetX(pos)); updateDots(); }
   var rz;
-  window.addEventListener('resize', function () {
-    window.clearTimeout(rz);
-    rz = window.setTimeout(function () { place(false); }, 120);
-  });
+  window.addEventListener('resize', function () { window.clearTimeout(rz); rz = window.setTimeout(reset, 120); });
 
-  // Démarrage (après mise en page)
-  function init() { place(false); start(); }
-  init();
-  window.addEventListener('load', function () { place(false); }); // recale si le layout a bougé
+  reset();
+  start();
+  window.addEventListener('load', reset);   // recale si le layout a bougé (polices/images)
 })();
