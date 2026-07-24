@@ -1,0 +1,15 @@
+# Dépendances / outils
+node_modules/
+.wrangler/
+.dev.vars
+.env
+.env.*
+
+# Secrets locaux (ne jamais committer la clé Resend)
+*.local
+
+# OS / éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

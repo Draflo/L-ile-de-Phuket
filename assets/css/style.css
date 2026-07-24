@@ -1,0 +1,362 @@
+/* =========================================================
+   L'Ile de Phuket — Direction « Île tropicale »
+   Palette sable / océan / corail — Cormorant Garamond + Jost
+   (Palette et typo validées : ne pas modifier.)
+   ========================================================= */
+
+:root{
+  --sand:#ede6d6;
+  --sand-deep:#e2d8c2;
+  --ocean:#1f6f78;
+  --ocean-deep:#154e55;
+  --palm:#375c4a;
+  --coral:#e8785a;
+  --ink:#23302b;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Jost', sans-serif;
+  font-weight:300;
+  background:var(--sand);
+  color:var(--ink);
+  line-height:1.6;
+}
+a{color:inherit; text-decoration:none;}
+:focus-visible{outline:2px solid var(--ocean); outline-offset:3px;}
+.display{font-family:'Cormorant Garamond', serif;}
+
+/* =========================================================
+   HEADER / NAV — fixe en haut au scroll (position: sticky)
+   ========================================================= */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(237,230,214,0.88);        /* sable translucide */
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(35,48,43,0.08);
+}
+nav{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:20px clamp(24px,6vw,72px);
+}
+.brand{
+  font-family:'Cormorant Garamond', serif;
+  font-weight:500; font-size:24px; letter-spacing:0.04em;
+}
+.nav-links{display:flex; gap:44px; font-size:13px; letter-spacing:0.1em; text-transform:uppercase; font-weight:400;}
+.nav-links a{opacity:0.75; transition:opacity .2s;}
+.nav-links a:hover{opacity:1;}
+.nav-cta{
+  border:1px solid var(--ink);
+  border-radius:100px;
+  padding:10px 26px;
+  font-size:12.5px; letter-spacing:0.08em; text-transform:uppercase;
+  transition:background .2s, color .2s;
+}
+.nav-cta:hover{background:var(--ink); color:var(--sand);}
+
+/* =========================================================
+   HERO — palm shadow
+   ========================================================= */
+.hero{
+  position:relative;
+  min-height:78vh;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center;
+  padding:60px clamp(24px,6vw,72px) 90px;
+  overflow:hidden;
+}
+.palm-shadow{
+  position:absolute; inset:0;
+  background:var(--sand);
+  z-index:0;
+}
+.palm-shadow svg{
+  position:absolute; top:-8%; left:50%;
+  transform:translateX(-50%);
+  width:min(1100px, 150vw);
+  opacity:0.16;
+  fill:var(--palm);
+}
+.hero-content{position:relative; z-index:1; max-width:720px;}
+.eyebrow{
+  font-size:13px; letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--ocean); margin-bottom:22px; font-weight:500;
+}
+.hero-title{
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-weight:500;
+  font-size:clamp(46px,8vw,92px);
+  line-height:1.05;
+  letter-spacing:0.005em;
+}
+.hero-sub{
+  margin:26px auto 38px;
+  max-width:480px;
+  font-size:17px;
+  color:#4c5850;
+}
+.hero-actions{display:flex; gap:18px; justify-content:center; flex-wrap:wrap;}
+.btn-fill, .btn-line{
+  padding:14px 30px;
+  border-radius:100px;
+  font-size:13px; letter-spacing:0.06em; text-transform:uppercase;
+  transition:transform .2s ease, opacity .2s ease;
+}
+.btn-fill{background:var(--coral); color:var(--sand);}
+.btn-fill:hover{transform:translateY(-2px); opacity:0.92;}
+.btn-line{border:1px solid var(--ink);}
+.btn-line:hover{background:var(--ink); color:var(--sand);}
+
+/* Divider */
+.divider{
+  max-width:60px; height:1px; background:var(--ocean);
+  margin:0 auto; opacity:0.5;
+}
+
+.section{padding:100px clamp(24px,6vw,72px);}
+.section-head{text-align:center; margin-bottom:64px; max-width:560px; margin-left:auto; margin-right:auto;}
+.section-head .kicker{
+  font-size:12.5px; letter-spacing:0.18em; text-transform:uppercase; color:var(--ocean);
+  margin-bottom:14px; display:block;
+}
+.section-head h2{
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic; font-weight:500;
+  font-size:clamp(32px,4.5vw,46px);
+}
+
+/* =========================================================
+   MENU — editorial list
+   ========================================================= */
+.menu-list{max-width:720px; margin:0 auto;}
+.menu-row{
+  display:flex; align-items:baseline; gap:20px;
+  padding:28px 0;
+  border-bottom:1px solid rgba(35,48,43,0.15);
+}
+.menu-row:first-child{border-top:1px solid rgba(35,48,43,0.15);}
+.menu-row .name{
+  font-family:'Cormorant Garamond', serif; font-weight:500; font-size:22px;
+  flex:0 0 auto;
+}
+.menu-row .rule{flex:1; border-bottom:1px dotted rgba(35,48,43,0.35); transform:translateY(-6px);}
+.menu-row .price{
+  font-family:'Cormorant Garamond', serif; font-style:italic; font-size:20px; color:var(--coral);
+}
+.menu-row .desc{
+  flex-basis:100%; font-size:14.5px; color:#5b665f; margin-top:4px; max-width:560px;
+}
+
+/* =========================================================
+   GALLERY — asymmetric
+   ========================================================= */
+.gallery-grid{
+  display:grid;
+  grid-template-columns:1.4fr 1fr;
+  grid-template-rows:auto auto;
+  gap:20px;
+  max-width:1000px; margin:0 auto;
+}
+.g-big{grid-row:span 2; aspect-ratio:4/5.2;}
+.g-tile{
+  position:relative; border-radius:4px; overflow:hidden;
+  background:linear-gradient(150deg, var(--ocean), var(--palm));
+}
+.g-tile:nth-of-type(2){background:linear-gradient(150deg, var(--coral), var(--ocean-deep)); aspect-ratio:16/10;}
+.g-tile:nth-of-type(3){background:linear-gradient(150deg, var(--palm), var(--ocean)); aspect-ratio:16/10;}
+.g-tile::after{
+  content:attr(data-label);
+  position:absolute; left:16px; bottom:16px;
+  color:rgba(237,230,214,0.85);
+  font-size:12px; letter-spacing:0.08em; text-transform:uppercase; font-family:'Jost',sans-serif;
+}
+/* Quand une vraie photo remplacera le placeholder : l'image remplit la tuile */
+.g-tile img{width:100%; height:100%; object-fit:cover; display:block;}
+
+/* =========================================================
+   MENU FILTERS — version légère, pas de recherche texte
+   ========================================================= */
+.menu-filters{
+  display:flex; gap:10px; justify-content:center; flex-wrap:wrap;
+  margin-bottom:44px;
+}
+.filter-btn{
+  padding:9px 20px;
+  border:1px solid rgba(35,48,43,0.25);
+  border-radius:100px;
+  font-family:'Jost', sans-serif;
+  font-size:12.5px; letter-spacing:0.06em; text-transform:uppercase;
+  background:transparent; color:var(--ink);
+  cursor:pointer;
+  transition:background .2s, color .2s, border-color .2s;
+}
+.filter-btn:hover{border-color:var(--ocean);}
+.filter-btn.active{background:var(--ink); color:var(--sand); border-color:var(--ink);}
+.menu-row.hidden{display:none;}
+
+/* =========================================================
+   LOCATION — horaires + carte, moitié / moitié
+   ========================================================= */
+.location{background:var(--sand-deep);}
+.location-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:28px;
+  max-width:1080px; margin:0 auto;
+  align-items:stretch;
+}
+.hours-panel{
+  background:var(--sand);
+  border:1px solid rgba(35,48,43,0.12);
+  border-radius:6px;
+  padding:48px 44px;
+  display:flex; flex-direction:column; justify-content:center;
+  min-height:380px;
+}
+.hours-panel h3{
+  font-family:'Cormorant Garamond', serif; font-style:italic; font-weight:500;
+  font-size:26px; margin-bottom:26px;
+}
+.hours-panel .hrow{
+  font-size:16px; padding:11px 0;
+  border-bottom:1px dotted rgba(35,48,43,0.22);
+  display:flex; justify-content:space-between;
+  color:var(--ink);
+}
+.hours-panel .hrow:last-of-type{border-bottom:none;}
+.hours-panel .note{
+  margin-top:24px; font-size:13.5px; color:#5b665f;
+  padding-top:20px; border-top:1px solid rgba(35,48,43,0.12);
+}
+.map-panel{
+  border-radius:6px; overflow:hidden;
+  border:1px solid rgba(35,48,43,0.12);
+  min-height:380px;
+}
+.map-panel iframe{width:100%; height:100%; min-height:380px; border:0; display:block; filter:saturate(0.85);}
+
+/* =========================================================
+   CONTACT — formulaire (nom, email, téléphone, message)
+   ========================================================= */
+.contact{background:var(--sand);}
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr 1.2fr;
+  gap:48px;
+  max-width:1000px; margin:0 auto;
+  align-items:start;
+}
+.contact-intro h3{
+  font-family:'Cormorant Garamond', serif; font-style:italic; font-weight:500;
+  font-size:26px; margin-bottom:18px;
+}
+.contact-intro p{font-size:15.5px; color:#4c5850; margin-bottom:14px;}
+.contact-intro a{color:var(--ocean); border-bottom:1px solid rgba(31,111,120,0.4);}
+
+.contact-form{
+  background:var(--sand-deep);
+  border:1px solid rgba(35,48,43,0.12);
+  border-radius:8px;
+  padding:36px clamp(24px,4vw,40px);
+}
+.field{margin-bottom:20px;}
+.field label{
+  display:block;
+  font-size:12.5px; letter-spacing:0.08em; text-transform:uppercase;
+  margin-bottom:8px; color:var(--ink);
+}
+.field label .req{color:var(--coral);}
+.field input,
+.field textarea{
+  width:100%;
+  font-family:'Jost', sans-serif; font-size:15px; color:var(--ink);
+  background:var(--sand);
+  border:1px solid rgba(35,48,43,0.2);
+  border-radius:5px;
+  padding:12px 14px;
+  transition:border-color .2s;
+}
+.field input:focus,
+.field textarea:focus{outline:none; border-color:var(--ocean);}
+.field textarea{resize:vertical; min-height:120px;}
+/* Champ honeypot anti-spam : caché aux humains, appât pour les bots */
+.hp-field{position:absolute; left:-9999px; top:-9999px; width:1px; height:1px; overflow:hidden;}
+
+.form-submit{
+  display:inline-flex; align-items:center; gap:10px;
+  background:var(--coral); color:var(--sand);
+  border:none; cursor:pointer;
+  padding:14px 32px; border-radius:100px;
+  font-family:'Jost', sans-serif;
+  font-size:13px; letter-spacing:0.06em; text-transform:uppercase;
+  transition:transform .2s ease, opacity .2s ease;
+}
+.form-submit:hover{transform:translateY(-2px); opacity:0.92;}
+.form-submit:disabled{opacity:0.55; cursor:not-allowed; transform:none;}
+
+.form-status{
+  margin-top:18px; font-size:14.5px; min-height:1.2em;
+  display:none;
+}
+.form-status.is-visible{display:block;}
+.form-status.is-success{color:var(--palm);}
+.form-status.is-error{color:var(--coral);}
+
+/* =========================================================
+   FOOTER — sans les prix des menus, avec réseaux sociaux
+   ========================================================= */
+footer{
+  background:var(--ocean-deep);
+  color:var(--sand);
+  padding:72px clamp(24px,6vw,72px) 32px;
+}
+.foot-grid{
+  display:grid; grid-template-columns:1.3fr 1fr 1fr;
+  gap:40px; padding-bottom:36px; border-bottom:1px solid rgba(237,230,214,0.18);
+}
+.foot-grid h4{
+  font-family:'Cormorant Garamond', serif; font-style:italic; font-size:18px; margin-bottom:14px; font-weight:500;
+}
+.foot-grid p{font-size:14.5px; color:#cfe0dc; line-height:1.9;}
+.foot-grid a{color:#cfe0dc; transition:color .2s;}
+.foot-grid a:hover{color:var(--sand);}
+.foot-links{list-style:none; font-size:14.5px; line-height:2;}
+
+/* Réseaux sociaux */
+.socials{display:flex; gap:14px; margin-top:4px;}
+.socials a{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:40px; height:40px; border-radius:50%;
+  border:1px solid rgba(237,230,214,0.3);
+  transition:background .2s, border-color .2s, transform .2s;
+}
+.socials a:hover{background:rgba(237,230,214,0.12); border-color:var(--sand); transform:translateY(-2px);}
+.socials svg{width:18px; height:18px; fill:var(--sand);}
+
+.fine{
+  padding-top:24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+  font-size:12px; color:#8fb0aa;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width:860px){
+  .nav-links{display:none;}
+  .gallery-grid{grid-template-columns:1fr;}
+  .g-big{grid-row:auto; aspect-ratio:16/10;}
+  .foot-grid{grid-template-columns:1fr; gap:28px;}
+  .menu-row{flex-wrap:wrap;}
+  .location-grid{grid-template-columns:1fr;}
+  .hours-panel, .map-panel{min-height:300px;}
+  .contact-grid{grid-template-columns:1fr; gap:32px;}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *{transition:none !important;}
+}

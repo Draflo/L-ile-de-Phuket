@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'Ile de Phuket — Restaurant Thaï & Vietnamien, Pinsaguel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand:#ede6d6;
+    --sand-deep:#e2d8c2;
+    --ocean:#1f6f78;
+    --ocean-deep:#154e55;
+    --palm:#375c4a;
+    --coral:#e8785a;
+    --ink:#23302b;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Jost', sans-serif;
+    font-weight:300;
+    background:var(--sand);
+    color:var(--ink);
+    line-height:1.6;
+  }
+  a{color:inherit; text-decoration:none;}
+  :focus-visible{outline:2px solid var(--ocean); outline-offset:3px;}
+  .display{font-family:'Cormorant Garamond', serif;}
+
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:32px clamp(24px,6vw,72px) 24px;
+  }
+  .brand{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:500; font-size:24px; letter-spacing:0.04em;
+  }
+  .nav-links{display:flex; gap:44px; font-size:13px; letter-spacing:0.1em; text-transform:uppercase; font-weight:400;}
+  .nav-links a{opacity:0.75; transition:opacity .2s;}
+  .nav-links a:hover{opacity:1;}
+  .nav-cta{
+    border:1px solid var(--ink);
+    border-radius:100px;
+    padding:10px 26px;
+    font-size:12.5px; letter-spacing:0.08em; text-transform:uppercase;
+    transition:background .2s, color .2s;
+  }
+  .nav-cta:hover{background:var(--ink); color:var(--sand);}
+
+  /* HERO — palm shadow */
+  .hero{
+    position:relative;
+    min-height:78vh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    padding:60px clamp(24px,6vw,72px) 90px;
+    overflow:hidden;
+  }
+  .palm-shadow{
+    position:absolute; inset:0;
+    background:var(--sand);
+    z-index:0;
+  }
+  .palm-shadow svg{
+    position:absolute; top:-8%; left:50%;
+    transform:translateX(-50%);
+    width:min(1100px, 150vw);
+    opacity:0.16;
+    fill:var(--palm);
+  }
+  .hero-content{position:relative; z-index:1; max-width:720px;}
+  .eyebrow{
+    font-size:13px; letter-spacing:0.2em; text-transform:uppercase;
+    color:var(--ocean); margin-bottom:22px; font-weight:500;
+  }
+  .hero-title{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(46px,8vw,92px);
+    line-height:1.05;
+    letter-spacing:0.005em;
+  }
+  .hero-sub{
+    margin:26px auto 38px;
+    max-width:480px;
+    font-size:17px;
+    color:#4c5850;
+  }
+  .hero-actions{display:flex; gap:18px; justify-content:center; flex-wrap:wrap;}
+  .btn-fill, .btn-line{
+    padding:14px 30px;
+    border-radius:100px;
+    font-size:13px; letter-spacing:0.06em; text-transform:uppercase;
+    transition:transform .2s ease, opacity .2s ease;
+  }
+  .btn-fill{background:var(--coral); color:var(--sand);}
+  .btn-fill:hover{transform:translateY(-2px); opacity:0.92;}
+  .btn-line{border:1px solid var(--ink);}
+  .btn-line:hover{background:var(--ink); color:var(--sand);}
+
+  /* Divider */
+  .divider{
+    max-width:60px; height:1px; background:var(--ocean);
+    margin:0 auto; opacity:0.5;
+  }
+
+  .section{padding:100px clamp(24px,6vw,72px);}
+  .section-head{text-align:center; margin-bottom:64px; max-width:560px; margin-left:auto; margin-right:auto;}
+  .section-head .kicker{
+    font-size:12.5px; letter-spacing:0.18em; text-transform:uppercase; color:var(--ocean);
+    margin-bottom:14px; display:block;
+  }
+  .section-head h2{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic; font-weight:500;
+    font-size:clamp(32px,4.5vw,46px);
+  }
+
+  /* MENU — editorial list */
+  .menu-list{max-width:720px; margin:0 auto;}
+  .menu-row{
+    display:flex; align-items:baseline; gap:20px;
+    padding:28px 0;
+    border-bottom:1px solid rgba(35,48,43,0.15);
+  }
+  .menu-row:first-child{border-top:1px solid rgba(35,48,43,0.15);}
+  .menu-row .name{
+    font-family:'Cormorant Garamond', serif; font-weight:500; font-size:22px;
+    flex:0 0 auto;
+  }
+  .menu-row .rule{flex:1; border-bottom:1px dotted rgba(35,48,43,0.35); transform:translateY(-6px);}
+  .menu-row .price{
+    font-family:'Cormorant Garamond', serif; font-style:italic; font-size:20px; color:var(--coral);
+  }
+  .menu-row .desc{
+    flex-basis:100%; font-size:14.5px; color:#5b665f; margin-top:4px; max-width:560px;
+  }
+
+  /* GALLERY — asymmetric */
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    grid-template-rows:auto auto;
+    gap:20px;
+    max-width:1000px; margin:0 auto;
+  }
+  .g-big{grid-row:span 2; aspect-ratio:4/5.2;}
+  .g-tile{
+    position:relative; border-radius:4px; overflow:hidden;
+    background:linear-gradient(150deg, var(--ocean), var(--palm));
+  }
+  .g-tile:nth-of-type(2){background:linear-gradient(150deg, var(--coral), var(--ocean-deep)); aspect-ratio:16/10;}
+  .g-tile:nth-of-type(3){background:linear-gradient(150deg, var(--palm), var(--ocean)); aspect-ratio:16/10;}
+  .g-tile::after{
+    content:attr(data-label);
+    position:absolute; left:16px; bottom:16px;
+    color:rgba(237,230,214,0.85);
+    font-size:12px; letter-spacing:0.08em; text-transform:uppercase; font-family:'Jost',sans-serif;
+  }
+
+  /* MENU FILTERS — version légère, pas de recherche texte */
+  .menu-filters{
+    display:flex; gap:10px; justify-content:center; flex-wrap:wrap;
+    margin-bottom:44px;
+  }
+  .filter-btn{
+    padding:9px 20px;
+    border:1px solid rgba(35,48,43,0.25);
+    border-radius:100px;
+    font-family:'Jost', sans-serif;
+    font-size:12.5px; letter-spacing:0.06em; text-transform:uppercase;
+    background:transparent; color:var(--ink);
+    cursor:pointer;
+    transition:background .2s, color .2s, border-color .2s;
+  }
+  .filter-btn:hover{border-color:var(--ocean);}
+  .filter-btn.active{background:var(--ink); color:var(--sand); border-color:var(--ink);}
+  .menu-row.hidden{display:none;}
+
+  /* LOCATION — horaires + carte, moitié / moitié */
+  .location{background:var(--sand-deep);}
+  .location-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:28px;
+    max-width:1080px; margin:0 auto;
+    align-items:stretch;
+  }
+  .hours-panel{
+    background:var(--sand);
+    border:1px solid rgba(35,48,43,0.12);
+    border-radius:6px;
+    padding:48px 44px;
+    display:flex; flex-direction:column; justify-content:center;
+    min-height:380px;
+  }
+  .hours-panel h3{
+    font-family:'Cormorant Garamond', serif; font-style:italic; font-weight:500;
+    font-size:26px; margin-bottom:26px;
+  }
+  .hours-panel .hrow{
+    font-size:16px; padding:11px 0;
+    border-bottom:1px dotted rgba(35,48,43,0.22);
+    display:flex; justify-content:space-between;
+    color:var(--ink);
+  }
+  .hours-panel .hrow:last-of-type{border-bottom:none;}
+  .hours-panel .note{
+    margin-top:24px; font-size:13.5px; color:#5b665f;
+    padding-top:20px; border-top:1px solid rgba(35,48,43,0.12);
+  }
+  .map-panel{
+    border-radius:6px; overflow:hidden;
+    border:1px solid rgba(35,48,43,0.12);
+    min-height:380px;
+  }
+  .map-panel iframe{width:100%; height:100%; min-height:380px; border:0; display:block; filter:saturate(0.85);}
+
+  footer{
+    background:var(--ocean-deep);
+    color:var(--sand);
+    padding:72px clamp(24px,6vw,72px) 32px;
+  }
+  .foot-grid{
+    display:grid; grid-template-columns:1.3fr 1fr 1fr;
+    gap:40px; padding-bottom:36px; border-bottom:1px solid rgba(237,230,214,0.18);
+  }
+  .foot-grid h4{
+    font-family:'Cormorant Garamond', serif; font-style:italic; font-size:18px; margin-bottom:14px; font-weight:500;
+  }
+  .foot-grid p{font-size:14.5px; color:#cfe0dc; line-height:1.9;}
+  .hours-row{display:flex; justify-content:space-between; font-size:14px; padding:3px 0; color:#cfe0dc;}
+  .fine{
+    padding-top:24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    font-size:12px; color:#8fb0aa;
+  }
+
+  @media (max-width:860px){
+    .nav-links{display:none;}
+    .gallery-grid{grid-template-columns:1fr;}
+    .g-big{grid-row:auto; aspect-ratio:16/10;}
+    .foot-grid{grid-template-columns:1fr; gap:28px;}
+    .menu-row{flex-wrap:wrap;}
+    .location-grid{grid-template-columns:1fr;}
+    .hours-panel, .map-panel{min-height:300px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">L'Ile de Phuket</div>
+  <div class="nav-links">
+    <a href="#carte">La carte</a>
+    <a href="#galerie">Galerie</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a class="nav-cta" href="#contact">Réserver</a>
+</nav>
+
+<section class="hero">
+  <div class="palm-shadow">
+    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+      <path d="M400 380 C400 300 380 260 340 220 C300 180 260 170 220 175 C260 155 290 120 290 80 C250 100 220 130 205 170 C195 130 170 100 130 90 C140 130 160 165 195 185 C155 185 115 200 85 230 C130 220 170 225 200 245 C170 260 145 285 130 320 C165 300 195 285 225 285 C205 310 195 340 195 375 C230 350 250 320 260 290 C275 320 300 345 330 360 C325 330 320 300 330 270 C355 300 380 335 400 380 Z"/>
+    </svg>
+  </div>
+  <div class="hero-content">
+    <div class="eyebrow">Pinsaguel — Cuisine thaïe &amp; vietnamienne</div>
+    <h1 class="hero-title">Un îlot de saveurs<br>près de Toulouse</h1>
+    <p class="hero-sub">Une parenthèse thaïlandaise et vietnamienne, entre plats faits maison et douceur de vivre — sur place ou à emporter.</p>
+    <div class="hero-actions">
+      <a class="btn-fill" href="#carte">Voir la carte</a>
+      <a class="btn-line" href="#contact">Nous trouver</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="carte">
+  <div class="section-head">
+    <span class="kicker">La carte</span>
+    <h2>Quelques saveurs signature</h2>
+  </div>
+  <div class="menu-filters" role="tablist" aria-label="Filtrer les plats par catégorie">
+    <button class="filter-btn active" data-filter="all">Tout</button>
+    <button class="filter-btn" data-filter="entree">Entrées</button>
+    <button class="filter-btn" data-filter="plat">Plats</button>
+    <button class="filter-btn" data-filter="dessert">Desserts</button>
+  </div>
+  <div class="menu-list">
+    <div class="menu-row" data-category="entree">
+      <span class="name">Rouleaux de printemps frais</span>
+      <span class="rule"></span>
+      <span class="price">7 €</span>
+      <span class="desc">Crevettes, vermicelles de riz, menthe fraîche, sauce cacahuète.</span>
+    </div>
+    <div class="menu-row" data-category="entree">
+      <span class="name">Soupe Tom Kha Gaï</span>
+      <span class="rule"></span>
+      <span class="price">8 €</span>
+      <span class="desc">Lait de coco, poulet, galanga et citronnelle.</span>
+    </div>
+    <div class="menu-row" data-category="plat">
+      <span class="name">Curry vert thaï au poulet</span>
+      <span class="rule"></span>
+      <span class="price">15 €</span>
+      <span class="desc">Lait de coco, basilic thaï, aubergines et piment vert doux.</span>
+    </div>
+    <div class="menu-row" data-category="plat">
+      <span class="name">Bo bun végétarien</span>
+      <span class="rule"></span>
+      <span class="price">13 €</span>
+      <span class="desc">Vermicelles de riz, tofu grillé, herbes fraîches, cacahuètes.</span>
+    </div>
+    <div class="menu-row" data-category="dessert">
+      <span class="name">Riz gluant à la mangue</span>
+      <span class="rule"></span>
+      <span class="price">7 €</span>
+      <span class="desc">Dessert thaïlandais traditionnel, lait de coco et sésame.</span>
+    </div>
+    <div class="menu-row" data-category="dessert">
+      <span class="name">Beignets de banane</span>
+      <span class="rule"></span>
+      <span class="price">6 €</span>
+      <span class="desc">Pâte croustillante, miel et sésame doré.</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="galerie" style="padding-top:0;">
+  <div class="section-head">
+    <span class="kicker">Ambiance</span>
+    <h2>Un aperçu du lieu</h2>
+  </div>
+  <div class="gallery-grid">
+    <!-- Remplacer par une vraie photo de la salle, ex: <img src="salle.jpg" alt="Salle du restaurant"> -->
+    <div class="g-tile g-big" data-label="En salle"></div>
+    <!-- Remplacer par une photo d'un plat phare -->
+    <div class="g-tile" data-label="Nos plats"></div>
+    <!-- Remplacer par une photo de la devanture ou d'un plat à emporter -->
+    <div class="g-tile" data-label="À emporter"></div>
+  </div>
+</section>
+
+<section class="section location" id="infos">
+  <div class="section-head">
+    <span class="kicker">Infos pratiques</span>
+    <h2>Où nous trouver</h2>
+  </div>
+  <div class="location-grid">
+    <div class="hours-panel">
+      <h3>Horaires d'ouverture</h3>
+      <div class="hrow"><span>Lundi – Vendredi</span><span>12h–13h15 / 19h–21h</span></div>
+      <div class="hrow"><span>Samedi</span><span>19h–21h</span></div>
+      <div class="hrow"><span>Dimanche</span><span>Fermé</span></div>
+      <p class="note">Accès en voiture — un parking se trouve à proximité immédiate. Le restaurant n'est pas desservi par les transports en commun.</p>
+    </div>
+    <div class="map-panel">
+      <iframe
+        src="https://www.google.com/maps?q=2+Impasse+Louis+Pasteur,+31120+Pinsaguel&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Localisation de L'Ile de Phuket à Pinsaguel"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="foot-grid" style="grid-template-columns:1.2fr 1fr;">
+    <div>
+      <h4>L'Ile de Phuket</h4>
+      <p>2 Impasse Louis Pasteur<br>31120 Pinsaguel<br>05 62 87 57 62</p>
+    </div>
+    <div>
+      <h4>Menus</h4>
+      <div class="hours-row"><span>Menu midi</span><span>17 €</span></div>
+      <div class="hours-row"><span>Menu Île</span><span>26 €</span></div>
+      <div class="hours-row"><span>Menu enfant</span><span>10 €</span></div>
+    </div>
+  </div>
+  <div class="fine">
+    <span>© L'Ile de Phuket — Pinsaguel</span>
+    <span>Maquette — Direction « Île tropicale »</span>
+  </div>
+</footer>
+
+<script>
+  var filterBtns = document.querySelectorAll('.filter-btn');
+  var menuRows = document.querySelectorAll('.menu-row');
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filterBtns.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      var filter = btn.getAttribute('data-filter');
+      menuRows.forEach(function(row){
+        var show = filter === 'all' || row.getAttribute('data-category') === filter;
+        row.classList.toggle('hidden', !show);
+      });
+    });
+  });
+</script>
+</body>
+</html>
