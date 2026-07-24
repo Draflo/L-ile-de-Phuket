@@ -102,22 +102,27 @@
   <div class="gallery-grid">
     <!-- ============================================================
          PHOTOS À REMPLACER
-         Ces 3 tuiles sont des placeholders (dégradés de couleur).
-         Pour mettre une vraie photo, remplacer le <div> par une <img>.
-         Exemple :
-           <img src="assets/img/salle.jpg" alt="Salle du restaurant L'Ile de Phuket">
-         Déposer les fichiers dans assets/img/.
+         Ces 3 images sont des PLACEHOLDERS de stock (Unsplash), le temps
+         d'avoir les vraies photos du restaurant. Pour les remplacer :
+         déposer les fichiers dans assets/img/ (mêmes noms = rien d'autre
+         à changer, ou adapter les src/alt ci-dessous).
          Formats conseillés : .webp ou .jpg optimisés (< 300 Ko), ~1200px de large.
          ============================================================ -->
 
-    <!-- Placeholder 1 → photo de la salle -->
-    <div class="g-tile g-big" data-label="En salle"></div>
+    <!-- 1 → salle du restaurant -->
+    <div class="g-tile g-big" data-label="En salle">
+      <img src="assets/img/salle.jpg" alt="Salle du restaurant L'Ile de Phuket" loading="lazy">
+    </div>
 
-    <!-- Placeholder 2 → photo d'un plat phare -->
-    <div class="g-tile" data-label="Nos plats"></div>
+    <!-- 2 → plat phare -->
+    <div class="g-tile" data-label="Nos plats">
+      <img src="assets/img/plats.jpg" alt="Plat asiatique servi à L'Ile de Phuket" loading="lazy">
+    </div>
 
-    <!-- Placeholder 3 → photo de la devanture ou d'un plat à emporter -->
-    <div class="g-tile" data-label="À emporter"></div>
+    <!-- 3 → plat à emporter / spécialité -->
+    <div class="g-tile" data-label="À emporter">
+      <img src="assets/img/emporter.jpg" alt="Spécialité à emporter de L'Ile de Phuket" loading="lazy">
+    </div>
   </div>
 </section>
 
@@ -214,22 +219,18 @@
     </div>
     <div>
       <h4>Suivez-nous</h4>
-      <!-- ============================================================
-           RÉSEAUX SOCIAUX — À REMPLACER
-           Remplacer les href="#" par les vraies URLs (Facebook,
-           Instagram, Tripadvisor) quand tu me les donnes.
-           ============================================================ -->
+      <!-- Liens récupérés depuis le site officiel liledephuket.fr -->
       <div class="socials">
         <!-- Facebook -->
-        <a href="#" aria-label="Facebook — L'Ile de Phuket" target="_blank" rel="noopener noreferrer">
+        <a href="https://www.facebook.com/Restaurant-%C3%8Ele-De-Phuket-Cuisine-Vietnamienne-Thai-231258504103214/" aria-label="Facebook — L'Ile de Phuket" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.53-1.5H17V3.6c-.28-.04-1.25-.12-2.38-.12-2.36 0-3.97 1.44-3.97 4.08v2.27H8v3.1h2.65V21h2.85z"/></svg>
         </a>
         <!-- Instagram -->
-        <a href="#" aria-label="Instagram — L'Ile de Phuket" target="_blank" rel="noopener noreferrer">
+        <a href="https://www.instagram.com/liledephuket/" aria-label="Instagram — L'Ile de Phuket" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.21 8.8 2.2 12 2.2zm0 1.62c-3.15 0-3.52.01-4.76.07-1.15.05-1.77.24-2.19.41-.55.21-.94.47-1.35.88-.41.41-.67.8-.88 1.35-.17.42-.36 1.04-.41 2.19-.06 1.24-.07 1.61-.07 4.76s.01 3.52.07 4.76c.05 1.15.24 1.77.41 2.19.21.55.47.94.88 1.35.41.41.8.67 1.35.88.42.17 1.04.36 2.19.41 1.24.06 1.61.07 4.76.07s3.52-.01 4.76-.07c1.15-.05 1.77-.24 2.19-.41.55-.21.94-.47 1.35-.88.41-.41.67-.8.88-1.35.17-.42.36-1.04.41-2.19.06-1.24.07-1.61.07-4.76s-.01-3.52-.07-4.76c-.05-1.15-.24-1.77-.41-2.19-.21-.55-.47-.94-.88-1.35-.41-.41-.8-.67-1.35-.88-.42-.17-1.04-.36-2.19-.41-1.24-.06-1.61-.07-4.76-.07zM12 6.87A5.13 5.13 0 1 0 12 17.13 5.13 5.13 0 0 0 12 6.87zm0 8.46A3.33 3.33 0 1 1 12 8.67a3.33 3.33 0 0 1 0 6.66zm6.54-8.66a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0z"/></svg>
         </a>
         <!-- Tripadvisor (icône « hibou » simplifiée : deux yeux + sourire) -->
-        <a href="#" aria-label="Tripadvisor — L'Ile de Phuket" target="_blank" rel="noopener noreferrer">
+        <a href="https://www.tripadvisor.fr/Restaurant_Review-g2008814-d4758064-Reviews-L_ile_de_phuket-Pinsaguel_Haute_Garonne_Occitanie.html" aria-label="Tripadvisor — L'Ile de Phuket" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="M12 5.5c-2.5 0-4.83.6-6.9 1.65H2.2l1.3 1.42A4.2 4.2 0 0 0 6.6 15.9a4.18 4.18 0 0 0 2.94-1.2L12 17.2l2.46-2.5a4.18 4.18 0 0 0 2.94 1.2 4.2 4.2 0 0 0 3.1-7.33l1.3-1.42h-2.9A15.3 15.3 0 0 0 12 5.5zm-5.4 8.6a2.55 2.55 0 1 1 0-5.1 2.55 2.55 0 0 1 0 5.1zm0-1.25a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6zm10.8 1.25a2.55 2.55 0 1 1 0-5.1 2.55 2.55 0 0 1 0 5.1zm0-1.25a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6z"/>
           </svg>

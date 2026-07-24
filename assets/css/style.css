@@ -147,6 +147,10 @@ nav{
 .menu-row .rule{flex:1; border-bottom:1px dotted rgba(35,48,43,0.35); transform:translateY(-6px);}
 .menu-row .price{
   font-family:'Cormorant Garamond', serif; font-style:italic; font-size:20px; color:var(--coral);
+  flex:0 0 auto;
+  white-space:nowrap;        /* évite que le « € » passe à la ligne */
+  min-width:56px;            /* colonne de prix alignée pour la lecture */
+  text-align:right;
 }
 .menu-row .desc{
   flex-basis:100%; font-size:14.5px; color:#5b665f; margin-top:4px; max-width:560px;
@@ -171,12 +175,17 @@ nav{
 .g-tile:nth-of-type(3){background:linear-gradient(150deg, var(--palm), var(--ocean)); aspect-ratio:16/10;}
 .g-tile::after{
   content:attr(data-label);
-  position:absolute; left:16px; bottom:16px;
-  color:rgba(237,230,214,0.85);
+  position:absolute; left:16px; bottom:16px; z-index:2;
+  color:rgba(237,230,214,0.95);
   font-size:12px; letter-spacing:0.08em; text-transform:uppercase; font-family:'Jost',sans-serif;
 }
-/* Quand une vraie photo remplacera le placeholder : l'image remplit la tuile */
+/* L'image (placeholder ou vraie photo) remplit la tuile */
 .g-tile img{width:100%; height:100%; object-fit:cover; display:block;}
+/* Léger dégradé bas pour garder le libellé lisible par-dessus la photo */
+.g-tile:has(img)::before{
+  content:""; position:absolute; inset:0; z-index:1;
+  background:linear-gradient(to top, rgba(21,78,85,0.55), rgba(21,78,85,0) 45%);
+}
 
 /* =========================================================
    MENU FILTERS — version légère, pas de recherche texte

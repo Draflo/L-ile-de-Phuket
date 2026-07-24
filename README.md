@@ -113,10 +113,13 @@ Le site est alors servi sur `http://localhost:8788`.
 
 ## Ce qu'il reste à personnaliser
 
-- [ ] **Photos** : remplacer les 3 placeholders de la galerie — voir `assets/img/README.md`
+- [ ] **Photos** : remplacer les 3 **placeholders de stock** (Unsplash) de la galerie
+      par les vraies photos du restaurant — voir `assets/img/README.md`
       (commentaire `PHOTOS À REMPLACER` dans `index.html`).
-- [ ] **Réseaux sociaux** : remplacer les `href="#"` du footer par les vraies URLs
-      Facebook / Instagram / Tripadvisor (commentaire `RÉSEAUX SOCIAUX — À REMPLACER`).
+- [x] **Réseaux sociaux** : vraies URLs Facebook / Instagram / Tripadvisor intégrées
+      au footer (récupérées depuis liledephuket.fr).
+- [ ] **Carte complète** : la section « La carte » n'affiche qu'une sélection signature.
+      La carte entière du resto est dans `CARTE.md`, à intégrer.
 - [ ] **Email destinataire** : variable `CONTACT_TO_EMAIL` (ton email pour les tests,
       puis celui du gérant).
 - [ ] Vérifier les horaires, l'adresse et le téléphone.
