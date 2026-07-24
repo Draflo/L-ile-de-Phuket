@@ -35,7 +35,7 @@ destiné à être **déployé sur Cloudflare Pages**.
 ├── assets/
 │   ├── css/style.css           # Tous les styles (extraits du <style> inline)
 │   ├── js/main.js              # Filtres de la carte + soumission du formulaire
-│   └── img/                    # salle.jpg / plats.jpg / emporter.jpg (PLACEHOLDERS Unsplash)
+│   └── img/                    # 7 photos de galerie (PLACEHOLDERS Unsplash)
 ├── functions/
 │   └── api/contact.js          # Cloudflare Pages Function : POST /api/contact → email via Resend
 ├── _headers                    # En-têtes HTTP de sécurité
@@ -59,6 +59,10 @@ destiné à être **déployé sur Cloudflare Pages**.
   réseaux sociaux (Facebook / Instagram / Tripadvisor, vraies URLs ci-dessus).
 - **Photos** : `assets/img/*.jpg` sont des **placeholders de stock (Unsplash)**,
   à remplacer par les vraies photos du restaurant (voir `assets/img/README.md`).
+- **Galerie = carousel** (scroll-snap + autoplay, vanille, dans `main.js`) :
+  7 slides `<figure class="slide">`, points de navigation générés en JS,
+  flèches, pause au survol/focus, respecte `prefers-reduced-motion`.
+  Pour ajouter une photo : déposer le fichier + dupliquer un bloc `.slide`.
 
 ## Formulaire de contact — variables d'environnement (Cloudflare Pages)
 

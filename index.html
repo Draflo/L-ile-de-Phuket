@@ -99,30 +99,63 @@
     <span class="kicker">Ambiance</span>
     <h2>Un aperçu du lieu</h2>
   </div>
-  <div class="gallery-grid">
-    <!-- ============================================================
-         PHOTOS À REMPLACER
-         Ces 3 images sont des PLACEHOLDERS de stock (Unsplash), le temps
-         d'avoir les vraies photos du restaurant. Pour les remplacer :
-         déposer les fichiers dans assets/img/ (mêmes noms = rien d'autre
-         à changer, ou adapter les src/alt ci-dessous).
-         Formats conseillés : .webp ou .jpg optimisés (< 300 Ko), ~1200px de large.
-         ============================================================ -->
+  <!-- ============================================================
+       GALERIE — CAROUSEL
+       PHOTOS À REMPLACER : ces images sont des PLACEHOLDERS de stock
+       (Unsplash), le temps d'avoir les vraies photos du restaurant.
+       Pour ajouter / remplacer une photo :
+         - déposer le fichier dans assets/img/
+         - dupliquer ou éditer un bloc <figure class="slide"> ci-dessous
+           (adapter src, alt et la légende <figcaption>)
+       Les points de navigation (dots) se génèrent automatiquement en JS,
+       inutile d'y toucher.
+       Formats conseillés : .webp ou .jpg optimisés (< 300 Ko), ~1200px de large.
+       ============================================================ -->
+  <div class="carousel" id="gallery-carousel">
+    <div class="carousel-track" role="region" aria-roledescription="carrousel" aria-label="Galerie photos du restaurant" tabindex="0">
 
-    <!-- 1 → salle du restaurant -->
-    <div class="g-tile g-big" data-label="En salle">
-      <img src="assets/img/salle.jpg" alt="Salle du restaurant L'Ile de Phuket" loading="lazy">
+      <figure class="slide">
+        <img src="assets/img/salle.jpg" alt="Salle du restaurant L'Ile de Phuket" loading="lazy">
+        <figcaption>En salle</figcaption>
+      </figure>
+
+      <figure class="slide">
+        <img src="assets/img/plats.jpg" alt="Bol de nouilles aux crevettes" loading="lazy">
+        <figcaption>Nos plats</figcaption>
+      </figure>
+
+      <figure class="slide">
+        <img src="assets/img/plat-2.jpg" alt="Assortiment de spécialités thaïes" loading="lazy">
+        <figcaption>Spécialités</figcaption>
+      </figure>
+
+      <figure class="slide">
+        <img src="assets/img/ambiance.jpg" alt="Décor et sculpture thaïe du restaurant" loading="lazy">
+        <figcaption>L'ambiance</figcaption>
+      </figure>
+
+      <figure class="slide">
+        <img src="assets/img/plat-3.jpg" alt="Pad thaï maison" loading="lazy">
+        <figcaption>Pad thaï</figcaption>
+      </figure>
+
+      <figure class="slide">
+        <img src="assets/img/table.jpg" alt="Salle lumineuse du restaurant" loading="lazy">
+        <figcaption>Le cadre</figcaption>
+      </figure>
+
+      <figure class="slide">
+        <img src="assets/img/emporter.jpg" alt="Plat mijoté à emporter" loading="lazy">
+        <figcaption>À emporter</figcaption>
+      </figure>
+
     </div>
 
-    <!-- 2 → plat phare -->
-    <div class="g-tile" data-label="Nos plats">
-      <img src="assets/img/plats.jpg" alt="Plat asiatique servi à L'Ile de Phuket" loading="lazy">
-    </div>
+    <button class="carousel-btn prev" type="button" aria-label="Photo précédente" aria-controls="gallery-carousel">&#8249;</button>
+    <button class="carousel-btn next" type="button" aria-label="Photo suivante" aria-controls="gallery-carousel">&#8250;</button>
 
-    <!-- 3 → plat à emporter / spécialité -->
-    <div class="g-tile" data-label="À emporter">
-      <img src="assets/img/emporter.jpg" alt="Spécialité à emporter de L'Ile de Phuket" loading="lazy">
-    </div>
+    <!-- Points de navigation générés dynamiquement (assets/js/main.js) -->
+    <div class="carousel-dots" role="tablist" aria-label="Choisir une photo"></div>
   </div>
 </section>
 
@@ -137,7 +170,6 @@
       <div class="hrow"><span>Lundi – Vendredi</span><span>12h–13h15 / 19h–21h</span></div>
       <div class="hrow"><span>Samedi</span><span>19h–21h</span></div>
       <div class="hrow"><span>Dimanche</span><span>Fermé</span></div>
-      <p class="note">Accès en voiture — un parking se trouve à proximité immédiate. Le restaurant n'est pas desservi par les transports en commun.</p>
     </div>
     <div class="map-panel">
       <iframe

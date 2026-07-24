@@ -135,7 +135,7 @@ nav{
    ========================================================= */
 .menu-list{max-width:720px; margin:0 auto;}
 .menu-row{
-  display:flex; align-items:baseline; gap:20px;
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:20px;
   padding:28px 0;
   border-bottom:1px solid rgba(35,48,43,0.15);
 }
@@ -157,35 +157,66 @@ nav{
 }
 
 /* =========================================================
-   GALLERY — asymmetric
+   GALLERY — carousel (scroll-snap + autoplay, JS dans main.js)
    ========================================================= */
-.gallery-grid{
-  display:grid;
-  grid-template-columns:1.4fr 1fr;
-  grid-template-rows:auto auto;
-  gap:20px;
-  max-width:1000px; margin:0 auto;
+.carousel{position:relative; max-width:1100px; margin:0 auto;}
+.carousel-track{
+  display:flex; gap:18px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  padding:6px 4px 12px;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;                 /* Firefox : masque la barre */
 }
-.g-big{grid-row:span 2; aspect-ratio:4/5.2;}
-.g-tile{
-  position:relative; border-radius:4px; overflow:hidden;
-  background:linear-gradient(150deg, var(--ocean), var(--palm));
+.carousel-track::-webkit-scrollbar{display:none;}   /* Chrome / Safari */
+.carousel-track:focus-visible{outline:2px solid var(--ocean); outline-offset:4px; border-radius:14px;}
+
+.slide{
+  flex:0 0 72%;
+  scroll-snap-align:center;
+  position:relative; margin:0;
+  border-radius:12px; overflow:hidden;
+  aspect-ratio:16/10;
+  box-shadow:0 12px 30px rgba(21,78,85,0.16);
 }
-.g-tile:nth-of-type(2){background:linear-gradient(150deg, var(--coral), var(--ocean-deep)); aspect-ratio:16/10;}
-.g-tile:nth-of-type(3){background:linear-gradient(150deg, var(--palm), var(--ocean)); aspect-ratio:16/10;}
-.g-tile::after{
-  content:attr(data-label);
-  position:absolute; left:16px; bottom:16px; z-index:2;
-  color:rgba(237,230,214,0.95);
-  font-size:12px; letter-spacing:0.08em; text-transform:uppercase; font-family:'Jost',sans-serif;
-}
-/* L'image (placeholder ou vraie photo) remplit la tuile */
-.g-tile img{width:100%; height:100%; object-fit:cover; display:block;}
-/* Léger dégradé bas pour garder le libellé lisible par-dessus la photo */
-.g-tile:has(img)::before{
+.slide img{width:100%; height:100%; object-fit:cover; display:block;}
+/* Dégradé bas pour la lisibilité de la légende */
+.slide::after{
   content:""; position:absolute; inset:0; z-index:1;
-  background:linear-gradient(to top, rgba(21,78,85,0.55), rgba(21,78,85,0) 45%);
+  background:linear-gradient(to top, rgba(21,78,85,0.6), rgba(21,78,85,0) 42%);
 }
+.slide figcaption{
+  position:absolute; left:18px; bottom:16px; z-index:2;
+  color:var(--sand);
+  font-size:13px; letter-spacing:0.08em; text-transform:uppercase;
+}
+
+/* Flèches précédent / suivant */
+.carousel-btn{
+  position:absolute; top:calc(50% - 22px); z-index:3;
+  width:44px; height:44px; border-radius:50%;
+  border:none; cursor:pointer;
+  background:rgba(237,230,214,0.92); color:var(--ink);
+  font-size:26px; line-height:1;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 4px 14px rgba(35,48,43,0.22);
+  transition:background .2s, transform .2s;
+}
+.carousel-btn:hover{background:var(--sand); transform:scale(1.06);}
+.carousel-btn.prev{left:8px;}
+.carousel-btn.next{right:8px;}
+
+/* Points de navigation */
+.carousel-dots{display:flex; gap:10px; justify-content:center; margin-top:22px;}
+.carousel-dots button{
+  width:9px; height:9px; padding:0; border-radius:50%;
+  border:none; cursor:pointer;
+  background:rgba(35,48,43,0.25);
+  transition:background .2s, transform .2s;
+}
+.carousel-dots button:hover{background:rgba(35,48,43,0.5);}
+.carousel-dots button[aria-selected="true"]{background:var(--coral); transform:scale(1.3);}
 
 /* =========================================================
    MENU FILTERS — version légère, pas de recherche texte
@@ -357,13 +388,14 @@ footer{
    ========================================================= */
 @media (max-width:860px){
   .nav-links{display:none;}
-  .gallery-grid{grid-template-columns:1fr;}
-  .g-big{grid-row:auto; aspect-ratio:16/10;}
+  .slide{flex:0 0 86%;}
   .foot-grid{grid-template-columns:1fr; gap:28px;}
-  .menu-row{flex-wrap:wrap;}
   .location-grid{grid-template-columns:1fr;}
   .hours-panel, .map-panel{min-height:300px;}
   .contact-grid{grid-template-columns:1fr; gap:32px;}
+}
+@media (max-width:560px){
+  .carousel-btn{display:none;}   /* sur petit écran : navigation au doigt + points */
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
