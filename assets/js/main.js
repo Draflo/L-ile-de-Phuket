@@ -39,10 +39,13 @@ if (form) {
   form.addEventListener('submit', function (e) {
     e.preventDefault();
 
-    var name = form.name.value.trim();
-    var email = form.email.value.trim();
-    var phone = form.phone.value.trim();
-    var message = form.message.value.trim();
+    // On lit les valeurs via FormData : plus fiable que form.name / form.email,
+    // car certains noms de champs (name, action…) entrent en conflit avec les
+    // propriétés natives de l'élément <form>.
+    var fd = new FormData(form);
+    var name = (fd.get('name') || '').toString().trim();
+    var email = (fd.get('email') || '').toString().trim();
+    var message = (fd.get('message') || '').toString().trim();
 
     // Validation basique côté client
     if (!name || !email || !message) {
@@ -57,10 +60,10 @@ if (form) {
     submitBtn.disabled = true;
     setStatus('Envoi en cours…', 'success');
 
-    fetch(form.action, {
+    fetch(form.getAttribute('action'), {
       method: 'POST',
       headers: { 'Accept': 'application/json' },
-      body: new FormData(form)
+      body: fd
     })
       .then(function (res) {
         return res.json().then(function (data) {
