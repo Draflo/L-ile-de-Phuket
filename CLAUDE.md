@@ -39,7 +39,7 @@ destiné à être **déployé sur Cloudflare Pages**.
 ├── functions/
 │   └── api/contact.js          # Cloudflare Pages Function : POST /api/contact → email via Resend
 ├── _headers                    # En-têtes HTTP de sécurité
-├── CARTE.md                    # Carte COMPLÈTE du resto (référence, pas encore intégrée au site)
+├── CARTE.md                    # Carte COMPLÈTE du resto (source ; désormais intégrée à index.html)
 ├── README.md                   # Instructions de déploiement détaillées
 ├── CLAUDE.md                   # Ce fichier
 └── ile-de-phuket-3-ile-tropicale.html   # Maquette d'origine (supprimable)
@@ -59,9 +59,11 @@ destiné à être **déployé sur Cloudflare Pages**.
   réseaux sociaux (Facebook / Instagram / Tripadvisor, vraies URLs ci-dessus).
 - **Photos** : `assets/img/*.jpg` sont des **placeholders de stock (Unsplash)**,
   à remplacer par les vraies photos du restaurant (voir `assets/img/README.md`).
-- **Galerie = carousel** (scroll-snap + autoplay, vanille, dans `main.js`) :
-  7 slides `<figure class="slide">`, points de navigation générés en JS,
-  flèches, pause au survol/focus, respecte `prefers-reduced-motion`.
+- **Galerie = carousel** (transform + clones pour boucle infinie, vanille, `main.js`) :
+  7 slides `<figure class="slide">`, autoplay (4,5 s) avec pause au survol/focus,
+  flèches, points générés en JS, clic sur les bouts d'image pour naviguer,
+  zoom au survol (CSS). Autoplay actif même en `prefers-reduced-motion` mais
+  sans animation de glissement (TRANSITION_MS = 0).
   Pour ajouter une photo : déposer le fichier + dupliquer un bloc `.slide`.
 
 ## Formulaire de contact — variables d'environnement (Cloudflare Pages)
@@ -92,11 +94,12 @@ Le repo Git sert pour l'instant à garder une trace.
 
 ## TODO / prochaines étapes
 
-- [ ] **Carte complète** : intégrer la vraie carte (`CARTE.md`) dans la section
-      « La carte » de `index.html`. Actuellement seule une sélection signature
-      (6 plats) est affichée. À décider : tout afficher, ou garder un aperçu +
-      lien vers un menu complet / PDF.
-- [ ] **Photos réelles** : remplacer les 3 placeholders Unsplash de `assets/img/`.
+- [x] **Carte complète** : intégrée dans `index.html` (section « La carte »),
+      organisée par catégories (Entrées / Plats / Spécialités / Accompagnements /
+      Menus) avec filtres. Source : `CARTE.md`.
+- [ ] **Valider les prix** de la carte avec le gérant (repris du site officiel,
+      à confirmer). Menu Île = 27 € (confirmé par le client).
+- [ ] **Photos réelles** : remplacer les 7 placeholders Unsplash de `assets/img/`.
 - [ ] **Email destinataire** : mettre l'email de test (compte Resend), puis à terme
       celui du gérant via `CONTACT_TO_EMAIL`.
 - [ ] **Nom de domaine** : pas encore acquis. Une fois là → vérifier le domaine

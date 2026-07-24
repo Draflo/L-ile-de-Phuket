@@ -46,51 +46,98 @@
 <section class="section" id="carte">
   <div class="section-head">
     <span class="kicker">La carte</span>
-    <h2>Quelques saveurs signature</h2>
+    <h2>Toute notre carte</h2>
   </div>
+  <!-- Carte complète issue du site officiel (voir CARTE.md). Prix à revalider
+       avec le gérant avant mise en production. -->
   <div class="menu-filters" role="tablist" aria-label="Filtrer les plats par catégorie">
     <button class="filter-btn active" data-filter="all">Tout</button>
     <button class="filter-btn" data-filter="entree">Entrées</button>
     <button class="filter-btn" data-filter="plat">Plats</button>
-    <button class="filter-btn" data-filter="dessert">Desserts</button>
+    <button class="filter-btn" data-filter="specialite">Spécialités</button>
+    <button class="filter-btn" data-filter="accompagnement">Accompagnements</button>
+    <button class="filter-btn" data-filter="menu">Menus</button>
   </div>
   <div class="menu-list">
-    <div class="menu-row" data-category="entree">
-      <span class="name">Rouleaux de printemps frais</span>
-      <span class="rule"></span>
-      <span class="price">7 €</span>
-      <span class="desc">Crevettes, vermicelles de riz, menthe fraîche, sauce cacahuète.</span>
+
+    <!-- ENTRÉES -->
+    <div class="menu-group" data-category="entree">
+      <h3 class="menu-cat">Entrées</h3>
+      <div class="menu-row"><span class="name">Assiette Phuket</span><span class="rule"></span><span class="price">12 €</span><span class="desc">9 pièces</span></div>
+      <div class="menu-row"><span class="name">Nems</span><span class="rule"></span><span class="price">7 €</span><span class="desc">4 pièces</span></div>
+      <div class="menu-row"><span class="name">Nems végétariens</span><span class="rule"></span><span class="price">7 €</span><span class="desc">4 pièces</span></div>
+      <div class="menu-row"><span class="name">Samossas</span><span class="rule"></span><span class="price">7 €</span><span class="desc">3 pièces</span></div>
+      <div class="menu-row"><span class="name">Beignets de crevettes</span><span class="rule"></span><span class="price">8 €</span><span class="desc">5 pièces</span></div>
+      <div class="menu-row"><span class="name">Rouleaux de printemps</span><span class="rule"></span><span class="price">7 €</span><span class="desc">3 pièces</span></div>
+      <div class="menu-row"><span class="name">Brochettes Yakitori</span><span class="rule"></span><span class="price">7 €</span><span class="desc">5 pièces</span></div>
+      <div class="menu-row"><span class="name">Hakaos ou Xuimai</span><span class="rule"></span><span class="price">10 €</span><span class="desc">6 pièces</span></div>
+      <div class="menu-row"><span class="name">Mélange vapeur</span><span class="rule"></span><span class="price">10 €</span><span class="desc">6 pièces</span></div>
+      <div class="menu-row"><span class="name">Salade de poulet</span><span class="rule"></span><span class="price">7 €</span></div>
+      <div class="menu-row"><span class="name">Salade aux crevettes</span><span class="rule"></span><span class="price">8 €</span></div>
+      <div class="menu-row"><span class="name">Salade de bœuf &amp; nems</span><span class="rule"></span><span class="price">8 €</span></div>
+      <div class="menu-row"><span class="name">Salade crabe &amp; crevettes</span><span class="rule"></span><span class="price">8 €</span></div>
+      <div class="menu-row"><span class="name">Salade de nems &amp; porc grillé</span><span class="rule"></span><span class="price">8 €</span></div>
+      <div class="menu-row"><span class="name">Salade de nems</span><span class="rule"></span><span class="price">7 €</span></div>
     </div>
-    <div class="menu-row" data-category="entree">
-      <span class="name">Soupe Tom Kha Gaï</span>
-      <span class="rule"></span>
-      <span class="price">8 €</span>
-      <span class="desc">Lait de coco, poulet, galanga et citronnelle.</span>
+
+    <!-- PLATS PRINCIPAUX -->
+    <div class="menu-group" data-category="plat">
+      <h3 class="menu-cat">Plats principaux</h3>
+      <div class="menu-row"><span class="name">Canard laqué</span><span class="rule"></span><span class="price">16 €</span></div>
+      <div class="menu-row"><span class="name">Canard thaï</span><span class="rule"></span><span class="price">14 €</span><span class="desc">Relevé</span></div>
+      <div class="menu-row"><span class="name">Canard grillé sel &amp; poivre</span><span class="rule"></span><span class="price">14 €</span></div>
+      <div class="menu-row"><span class="name">Poulet au curry</span><span class="rule"></span><span class="price">11 €</span></div>
+      <div class="menu-row"><span class="name">Poulet au caramel</span><span class="rule"></span><span class="price">11 €</span></div>
+      <div class="menu-row"><span class="name">Poulet croustillant</span><span class="rule"></span><span class="price">11 €</span></div>
+      <div class="menu-row"><span class="name">Poulet thaï</span><span class="rule"></span><span class="price">11 €</span><span class="desc">Relevé</span></div>
+      <div class="menu-row"><span class="name">Brochettes de poulet</span><span class="rule"></span><span class="price">11 €</span></div>
+      <div class="menu-row"><span class="name">Duo de porc &amp; poulet caramel</span><span class="rule"></span><span class="price">11 €</span></div>
+      <div class="menu-row"><span class="name">Seiches grillées sel &amp; poivre</span><span class="rule"></span><span class="price">14 €</span></div>
+      <div class="menu-row"><span class="name">Seiches thaï</span><span class="rule"></span><span class="price">14 €</span><span class="desc">Relevé</span></div>
+      <div class="menu-row"><span class="name">Crevettes grillées sel &amp; poivre</span><span class="rule"></span><span class="price">14 €</span></div>
+      <div class="menu-row"><span class="name">Crevettes au curry</span><span class="rule"></span><span class="price">14 €</span></div>
+      <div class="menu-row"><span class="name">Crevettes sauce thaï</span><span class="rule"></span><span class="price">14 €</span></div>
+      <div class="menu-row"><span class="name">Crevettes croustillantes</span><span class="rule"></span><span class="price">14 €</span></div>
+      <div class="menu-row"><span class="name">Filet de loup au curry</span><span class="rule"></span><span class="price">11 €</span></div>
+      <div class="menu-row"><span class="name">Filet de loup aigre-douce</span><span class="rule"></span><span class="price">11 €</span></div>
+      <div class="menu-row"><span class="name">Filet de loup thaï</span><span class="rule"></span><span class="price">11 €</span><span class="desc">Relevé</span></div>
+      <div class="menu-row"><span class="name">Filet de loup à la plancha</span><span class="rule"></span><span class="price">11 €</span></div>
     </div>
-    <div class="menu-row" data-category="plat">
-      <span class="name">Curry vert thaï au poulet</span>
-      <span class="rule"></span>
-      <span class="price">15 €</span>
-      <span class="desc">Lait de coco, basilic thaï, aubergines et piment vert doux.</span>
+
+    <!-- SPÉCIALITÉS -->
+    <div class="menu-group" data-category="specialite">
+      <h3 class="menu-cat">Spécialités</h3>
+      <div class="menu-row"><span class="name">Porc au caramel</span><span class="rule"></span><span class="price">11 €</span></div>
+      <div class="menu-row"><span class="name">Saint-Jacques sel &amp; poivre</span><span class="rule"></span><span class="price">20 €</span></div>
+      <div class="menu-row"><span class="name">Duo de poulet &amp; porc caramel</span><span class="rule"></span><span class="price">11 €</span></div>
+      <div class="menu-row"><span class="name">Bœuf Lok Lak</span><span class="rule"></span><span class="price">12 €</span></div>
+      <div class="menu-row"><span class="name">Brochettes canard, crevettes &amp; Saint-Jacques</span><span class="rule"></span><span class="price">20 €</span></div>
+      <div class="menu-row"><span class="name">Trio seiches, filet de loup &amp; crevettes</span><span class="rule"></span><span class="price">16 €</span></div>
+      <div class="menu-row"><span class="name">Pad thaï au poulet</span><span class="rule"></span><span class="price">14 €</span></div>
+      <div class="menu-row"><span class="name">Pad thaï aux crevettes</span><span class="rule"></span><span class="price">14 €</span></div>
+      <div class="menu-row"><span class="name">Pad thaï végétarien</span><span class="rule"></span><span class="price">14 €</span></div>
     </div>
-    <div class="menu-row" data-category="plat">
-      <span class="name">Bo bun végétarien</span>
-      <span class="rule"></span>
-      <span class="price">13 €</span>
-      <span class="desc">Vermicelles de riz, tofu grillé, herbes fraîches, cacahuètes.</span>
+
+    <!-- ACCOMPAGNEMENTS -->
+    <div class="menu-group" data-category="accompagnement">
+      <h3 class="menu-cat">Accompagnements</h3>
+      <div class="menu-row"><span class="name">Riz nature</span><span class="rule"></span><span class="price">2,50 €</span></div>
+      <div class="menu-row"><span class="name">Riz cantonnais</span><span class="rule"></span><span class="price">5 €</span></div>
+      <div class="menu-row"><span class="name">Nouilles aux crevettes</span><span class="rule"></span><span class="price">10 €</span></div>
+      <div class="menu-row"><span class="name">Nouilles aux légumes</span><span class="rule"></span><span class="price">10 €</span></div>
+      <div class="menu-row"><span class="name">Nouilles au poulet</span><span class="rule"></span><span class="price">10 €</span></div>
+      <div class="menu-row"><span class="name">Nouilles au canard</span><span class="rule"></span><span class="price">10 €</span></div>
+      <div class="menu-row"><span class="name">Nouilles au bœuf</span><span class="rule"></span><span class="price">10 €</span></div>
     </div>
-    <div class="menu-row" data-category="dessert">
-      <span class="name">Riz gluant à la mangue</span>
-      <span class="rule"></span>
-      <span class="price">7 €</span>
-      <span class="desc">Dessert thaïlandais traditionnel, lait de coco et sésame.</span>
+
+    <!-- MENUS / FORMULES -->
+    <div class="menu-group" data-category="menu">
+      <h3 class="menu-cat">Menus &amp; formules</h3>
+      <div class="menu-row"><span class="name">Menu Île</span><span class="rule"></span><span class="price">27 €</span><span class="desc">Entrée, plat, accompagnement et dessert.</span></div>
+      <div class="menu-row"><span class="name">Menu Midi</span><span class="rule"></span><span class="price">18 €</span><span class="desc">Le midi uniquement · entrée, plat, accompagnement, dessert ou boisson chaude.</span></div>
+      <div class="menu-row"><span class="name">Menu Enfants</span><span class="rule"></span><span class="price">11 €</span><span class="desc">Entrée (3 nems), plat, accompagnement, dessert et boisson.</span></div>
     </div>
-    <div class="menu-row" data-category="dessert">
-      <span class="name">Beignets de banane</span>
-      <span class="rule"></span>
-      <span class="price">6 €</span>
-      <span class="desc">Pâte croustillante, miel et sésame doré.</span>
-    </div>
+
   </div>
 </section>
 
@@ -111,8 +158,9 @@
        inutile d'y toucher.
        Formats conseillés : .webp ou .jpg optimisés (< 300 Ko), ~1200px de large.
        ============================================================ -->
-  <div class="carousel" id="gallery-carousel">
-    <div class="carousel-track" role="region" aria-roledescription="carrousel" aria-label="Galerie photos du restaurant" tabindex="0">
+  <div class="carousel" id="gallery-carousel" role="region" aria-roledescription="carrousel" aria-label="Galerie photos du restaurant">
+    <div class="carousel-viewport">
+    <div class="carousel-track">
 
       <figure class="slide">
         <img src="assets/img/salle.jpg" alt="Salle du restaurant L'Ile de Phuket" loading="lazy">
@@ -149,6 +197,7 @@
         <figcaption>À emporter</figcaption>
       </figure>
 
+    </div>
     </div>
 
     <button class="carousel-btn prev" type="button" aria-label="Photo précédente" aria-controls="gallery-carousel">&#8249;</button>

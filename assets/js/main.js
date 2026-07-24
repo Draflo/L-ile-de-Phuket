@@ -4,17 +4,17 @@
    2. Formulaire de contact (validation + envoi vers /api/contact)
    ========================================================= */
 
-/* ---------- 1. Filtres de la carte ---------- */
+/* ---------- 1. Filtres de la carte (par catégorie) ---------- */
 var filterBtns = document.querySelectorAll('.filter-btn');
-var menuRows = document.querySelectorAll('.menu-row');
+var menuGroups = document.querySelectorAll('.menu-group');
 filterBtns.forEach(function (btn) {
   btn.addEventListener('click', function () {
     filterBtns.forEach(function (b) { b.classList.remove('active'); });
     btn.classList.add('active');
     var filter = btn.getAttribute('data-filter');
-    menuRows.forEach(function (row) {
-      var show = filter === 'all' || row.getAttribute('data-category') === filter;
-      row.classList.toggle('hidden', !show);
+    menuGroups.forEach(function (group) {
+      var show = filter === 'all' || group.getAttribute('data-category') === filter;
+      group.classList.toggle('hidden', !show);
     });
   });
 });
@@ -87,76 +87,100 @@ if (form) {
   });
 }
 
-/* ---------- 3. Carousel de la galerie ---------- */
+/* ---------- 3. Carousel de la galerie ----------
+   Boucle infinie via clones + déplacement en translateX.
+   Autoplay, flèches, points, clic sur les bouts d'image, zoom au survol (CSS). */
 (function () {
   var carousel = document.getElementById('gallery-carousel');
   if (!carousel) return;
 
+  var viewport = carousel.querySelector('.carousel-viewport');
   var track = carousel.querySelector('.carousel-track');
-  var slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
+  var realSlides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
   var prevBtn = carousel.querySelector('.carousel-btn.prev');
   var nextBtn = carousel.querySelector('.carousel-btn.next');
   var dotsWrap = carousel.querySelector('.carousel-dots');
-  if (!slides.length) return;
+  var n = realSlides.length;
+  if (n < 2) return;
 
-  var current = 0;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var AUTOPLAY_MS = 4500;
-  var timer = null;
+  var TRANSITION_MS = reduceMotion ? 0 : 600;
 
-  // Génère un point de navigation par photo
-  var dots = slides.map(function (slide, i) {
+  // Clones pour la boucle : la dernière image au début, la première à la fin.
+  // Ainsi, sur la 1re image on aperçoit la dernière à gauche, et inversement.
+  var lastClone = realSlides[n - 1].cloneNode(true);
+  var firstClone = realSlides[0].cloneNode(true);
+  [lastClone, firstClone].forEach(function (c) { c.setAttribute('aria-hidden', 'true'); c.classList.add('clone'); });
+  track.insertBefore(lastClone, realSlides[0]);
+  track.appendChild(firstClone);
+
+  var slides = Array.prototype.slice.call(track.querySelectorAll('.slide')); // n + 2
+  var pos = 1;            // index dans `slides` ; 1 = première vraie image
+  var animating = false;
+  var snapTimer = null;
+
+  // Un point de navigation par vraie image
+  var dots = realSlides.map(function (_, i) {
     var b = document.createElement('button');
     b.type = 'button';
     b.setAttribute('role', 'tab');
     b.setAttribute('aria-label', 'Photo ' + (i + 1));
-    b.addEventListener('click', function () { goTo(i, true); });
+    b.addEventListener('click', function () { goTo(i + 1, true); });
     dotsWrap.appendChild(b);
     return b;
   });
 
-  // Position de scroll pour centrer une slide dans la piste
-  function centerOffset(slide) {
-    return slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2;
-  }
+  function realIndex() { return (pos - 1 + n) % n; }
 
-  function goTo(i, userAction) {
-    current = (i + slides.length) % slides.length;
-    track.scrollTo({ left: centerOffset(slides[current]), behavior: reduceMotion ? 'auto' : 'smooth' });
+  function place(animate) {
+    var s = slides[pos];
+    var x = viewport.clientWidth / 2 - (s.offsetLeft + s.offsetWidth / 2);
+    track.style.transition = animate ? ('transform ' + TRANSITION_MS + 'ms ease') : 'none';
+    track.style.transform = 'translateX(' + x + 'px)';
     updateDots();
-    if (userAction) restart();
   }
 
   function updateDots() {
-    dots.forEach(function (d, i) {
-      d.setAttribute('aria-selected', i === current ? 'true' : 'false');
-    });
+    var ri = realIndex();
+    dots.forEach(function (d, i) { d.setAttribute('aria-selected', i === ri ? 'true' : 'false'); });
   }
 
-  // Met à jour le point actif quand on fait défiler à la main / au doigt
-  var scrollDebounce;
-  track.addEventListener('scroll', function () {
-    window.clearTimeout(scrollDebounce);
-    scrollDebounce = window.setTimeout(function () {
-      var center = track.scrollLeft + track.clientWidth / 2;
-      var nearest = 0, min = Infinity;
-      slides.forEach(function (s, i) {
-        var d = Math.abs((s.offsetLeft + s.offsetWidth / 2) - center);
-        if (d < min) { min = d; nearest = i; }
-      });
-      current = nearest;
-      updateDots();
-    }, 90);
+  // Après le déplacement : si on est sur un clone, on « saute » sur la vraie
+  // image équivalente sans animation → boucle invisible.
+  function normalize() {
+    animating = false;
+    if (pos === slides.length - 1) { pos = 1; place(false); }       // clone de la 1re
+    else if (pos === 0) { pos = n; place(false); }                  // clone de la dernière
+  }
+
+  function goTo(targetPos, userAction) {
+    if (animating) return;
+    pos = targetPos;
+    animating = true;
+    place(true);
+    window.clearTimeout(snapTimer);
+    snapTimer = window.setTimeout(normalize, TRANSITION_MS + 60);
+    if (userAction) restart();
+  }
+
+  function next(user) { goTo(pos + 1, user); }
+  function prev(user) { goTo(pos - 1, user); }
+
+  // Clic sur une slide : la centrer (cliquer le bout gauche/droit = image préc./suiv.)
+  slides.forEach(function (s, i) {
+    s.addEventListener('click', function () {
+      if (i === pos || animating) return;
+      goTo(i, true);
+    });
   });
 
-  if (prevBtn) prevBtn.addEventListener('click', function () { goTo(current - 1, true); });
-  if (nextBtn) nextBtn.addEventListener('click', function () { goTo(current + 1, true); });
+  if (prevBtn) prevBtn.addEventListener('click', function () { prev(true); });
+  if (nextBtn) nextBtn.addEventListener('click', function () { next(true); });
 
-  // Autoplay (désactivé si l'utilisateur préfère moins d'animations)
-  function start() {
-    if (reduceMotion || timer) return;
-    timer = window.setInterval(function () { goTo(current + 1, false); }, AUTOPLAY_MS);
-  }
+  // Autoplay
+  var timer = null;
+  function start() { if (timer) return; timer = window.setInterval(function () { next(false); }, AUTOPLAY_MS); }
   function stop() { window.clearInterval(timer); timer = null; }
   function restart() { stop(); start(); }
 
@@ -164,14 +188,18 @@ if (form) {
   ['mouseenter', 'focusin', 'touchstart'].forEach(function (ev) {
     carousel.addEventListener(ev, stop, { passive: true });
   });
-  ['mouseleave', 'focusout'].forEach(function (ev) {
-    carousel.addEventListener(ev, start);
-  });
-  // Pause quand l'onglet est en arrière-plan
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) stop(); else start();
+  ['mouseleave', 'focusout'].forEach(function (ev) { carousel.addEventListener(ev, start); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+
+  // Repositionne (sans animation) au redimensionnement
+  var rz;
+  window.addEventListener('resize', function () {
+    window.clearTimeout(rz);
+    rz = window.setTimeout(function () { place(false); }, 120);
   });
 
-  updateDots();
-  start();
+  // Démarrage (après mise en page)
+  function init() { place(false); start(); }
+  init();
+  window.addEventListener('load', function () { place(false); }); // recale si le layout a bougé
 })();
